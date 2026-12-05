@@ -10,6 +10,37 @@
 :root{--navy:#1a1b2e;--cream:#f5f0fc;--accent:#9b8ec4;--gold:#a99dd4;--teal:#8b7bb5;--light:#faf8fd;--mid:#e4dff0;--text:#1a1a2e;--muted:#7a7090}
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text);line-height:1.6}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.65rem 1.6rem;
+  background:rgba(10,15,30,.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(169,157,212,.18);
+  font-family:'DM Sans',sans-serif;
+}
+.topbar a{
+  color:rgba(169,157,212,.85);
+  text-decoration:none;
+  font-size:.78rem;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  font-weight:500;
+  display:flex;align-items:center;gap:.4rem;
+  transition:color .2s;
+}
+.topbar a:hover{color:#c9a0c8}
+.topbar .tag{
+  font-size:.68rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:rgba(169,157,212,.45);
+  font-weight:500;
+}
+
 .hero{background:linear-gradient(135deg,#1a1b2e 0%,#16213e 100%);padding:6rem 3rem 4rem;color:var(--cream)}
 .wrap{max-width:1100px;margin:0 auto}
 .eyebrow{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:#a99dd4;font-weight:500;margin-bottom:.75rem;display:block}
@@ -39,17 +70,15 @@ section.block{padding:4.5rem 3rem}
 footer{background:#1a1b2e;color:rgba(245,240,232,.4);text-align:center;padding:2rem;font-size:.78rem}
 @media(max-width:768px){.hero,section.block{padding:4rem 1.5rem}.stage{height:330px}}
 </style>
-
-
 </head>
 <body>
-  <div class="wrap">
-  <nav class="topbar" aria-label="Portfolio">
-    <a href="index.html">&larr; Back to portfolio</a>
-    <span class="tag">Artifact 01 &middot; AI Timeline</span>
-  </nav>
 
-<header class="hero">
+<nav class="topbar" aria-label="Portfolio">
+  <a href="index.html">← Back to Portfolio</a>
+  <span class="tag">Artifact 03 · Neural Network Explainer</span>
+</nav>
+
+<header class="hero" style="padding-top:7rem">
   <div class="wrap">
     <span class="eyebrow">Interactive explainer</span>
     <h1>How a neural network learns</h1>
