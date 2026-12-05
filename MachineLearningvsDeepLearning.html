@@ -8,7 +8,23 @@
 :root{--ink:#1d1b3a;--muted:#5b5878;--bg:#faf7ff;--card:#ffffff;--purple:#6c4bd6;--teal:#0f7f72;--coral:#c8432c;--sun:#ffb938;--line:#e4dff5}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-header{padding:64px 24px 44px;text-align:center;background:linear-gradient(135deg,var(--purple),#0f9d8a);color:#fff}
+
+/* ── TOPBAR ── */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.65rem 1.6rem;
+  background:rgba(10,15,30,.88);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(169,157,212,.18);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.topbar a{color:rgba(169,157,212,.85);text-decoration:none;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:500;display:flex;align-items:center;gap:.4rem;transition:color .2s;}
+.topbar a:hover{color:#c9a0c8}
+.topbar .tag{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(169,157,212,.45);font-weight:500;}
+
+header{padding:64px 24px 44px;text-align:center;background:linear-gradient(135deg,var(--purple),#0f9d8a);color:#fff;margin-top:2.8rem}
 header h1{margin:0 0 12px;font-size:clamp(28px,5vw,46px);line-height:1.15}
 header p{margin:0 auto;max-width:640px;font-size:18px;opacity:.95}
 .by{font-size:14px;opacity:.85;margin-top:16px}
@@ -16,7 +32,7 @@ main{max-width:960px;margin:0 auto;padding:24px}
 section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin:24px 0;box-shadow:0 6px 24px rgba(40,30,90,.06)}
 h2{margin:0 0 6px;font-size:26px}
 h3{margin:18px 0 6px;font-size:17px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px;color:#fff}
+.tag-badge{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px;color:#fff}
 .ml{background:var(--teal)} .dl{background:var(--coral)}
 .sub{color:var(--muted);margin:0 0 16px}
 .grid{display:grid;gap:24px;grid-template-columns:1fr 1fr}
@@ -62,6 +78,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 0 48px}
 </head>
 <body>
 
+<nav class="topbar" aria-label="Portfolio">
+  <a href="index.html">← Back to Portfolio</a>
+  <span class="tag">Artifact 02 · ML vs. Deep Learning</span>
+</nav>
+
 <header>
   <h1>Machine Learning vs. Deep Learning:<br>Two Real-World Stories</h1>
   <p>Both teach computers to learn from data. The difference is who decides what to look for: a person, or the network itself.</p>
@@ -78,7 +99,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 0 48px}
 
   <!-- ============ EXAMPLE 1: SPAM ============ -->
   <section aria-labelledby="spam-h">
-    <span class="tag ml">Example 1 · Machine learning</span>
+    <span class="tag-badge ml">Example 1 · Machine learning</span>
     <h2 id="spam-h">Is this email spam?</h2>
     <p class="sub">The real tool is Apache SpamAssassin. It checks each email against rules written by people. Each rule adds or subtracts points, and at 5.0 the email is marked as spam.</p>
 
@@ -111,7 +132,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 0 48px}
 
   <!-- ============ EXAMPLE 2: EYE SCAN ============ -->
   <section aria-labelledby="dl-h">
-    <span class="tag dl">Example 2 · Deep learning</span>
+    <span class="tag-badge dl">Example 2 · Deep learning</span>
     <h2 id="dl-h">Can a computer read an eye scan?</h2>
     <p class="sub">LumineticsCore (formerly IDx-DR) screens people with diabetes for diabetic retinopathy, an eye disease that can lead to blindness. A convolutional neural network (CNN) learns the signs directly from the pixels.</p>
 
@@ -330,11 +351,8 @@ stage.addEventListener('mousemove', e => {
   const r = stage.getBoundingClientRect();
   const x = (e.clientX - r.left) / r.width - 0.5;
   const y = (e.clientY - r.top) / r.height - 0.5;
-  
 });
-stage.addEventListener('mouseleave', () => {
-  
-});
+stage.addEventListener('mouseleave', () => {});
 
 /* ---------- Layer explanations ---------- */
 const layerTexts = [
